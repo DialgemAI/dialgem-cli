@@ -1,0 +1,44 @@
+{
+  "name": "@dialgem/cli",
+  "version": "0.1.0",
+  "description": "Dialgem command-line tool: manage voice agents, calls and phone numbers from your terminal or CI.",
+  "keywords": [
+    "dialgem",
+    "voice-ai",
+    "cli"
+  ],
+  "license": "Apache-2.0",
+  "author": "Dialgem",
+  "type": "module",
+  "bin": {
+    "dialgem": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "@dialgem/sdk": "^1.0.0",
+    "commander": "^13.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}
